@@ -126,13 +126,7 @@ export default function Progress({
               return (
                 <div 
                   key={idx}
-                  style={{ 
-                    display: 'flex', 
-                    flexDirection: 'column', 
-                    alignItems: 'center', 
-                    gap: '8px',
-                    width: '32px'
-                  }}
+                  className="weekly-chart-bar-container"
                 >
                   <div 
                     style={{ 
@@ -232,13 +226,7 @@ export default function Progress({
       <h2 style={{ fontSize: '20px', fontWeight: '800', marginBottom: '20px' }}>
         Achievements Unlocked
       </h2>
-      <div 
-        style={{ 
-          display: 'grid', 
-          gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', 
-          gap: '20px' 
-        }}
-      >
+      <div className="achievements-grid">
         {achievements.map((ach) => (
           <div 
             key={ach.id} 

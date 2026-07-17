@@ -1415,7 +1415,248 @@ button, input, select, textarea {
    Responsive Adaptations
    ========================================================================== */
 
+/* Sidebar mobile backdrop overlay */
+.sidebar-overlay {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 95; /* below sidebar 100, above mobile-header 90 */
+  animation: fade-in 0.2s ease-out;
+}
+
+/* Horizontally scrollable category tabs */
+.category-tabs-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+}
+
+.filter-options-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  width: 100%;
+}
+
+.weekly-chart-bar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: 32px;
+}
+
+.achievements-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Filter Styling Overrides */
+.filter-group-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.filter-label {
+  font-size: 10px;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 2px;
+}
+
+.level-filter-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.level-filter-btn:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-color-hover);
+  color: var(--text-primary);
+}
+
+.level-filter-btn.active {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--color-primary) 0%, #2563eb 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px var(--color-primary-glow) !important;
+}
+
+.category-filter-btn {
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-card);
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+.category-filter-btn:hover {
+  background-color: var(--bg-card-hover);
+  border-color: var(--border-color-hover);
+  color: var(--text-primary);
+}
+
+.category-filter-btn.active {
+  border-color: transparent !important;
+  background: linear-gradient(135deg, var(--color-purple) 0%, #7c3aed 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px var(--color-purple-glow) !important;
+}
+
+/* Premium Grammar card header styles */
+.grammar-header-content {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+  flex-grow: 1;
+}
+
+.grammar-pattern-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.grammar-pattern-badge {
+  color: var(--color-rose) !important;
+  font-size: 18px;
+  font-weight: 800;
+  background-color: var(--color-rose-glow) !important;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(244, 63, 94, 0.15);
+  font-family: 'Noto Sans JP', sans-serif;
+  letter-spacing: -0.01em;
+}
+
+.grammar-meta-badge {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text-light);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background-color: rgba(255, 255, 255, 0.04);
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+}
+
+.grammar-meaning-text {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-top: 2px;
+}
+
+/* Premium Grammar card detail elements */
+.grammar-example-item {
+  background: rgba(255, 255, 255, 0.015) !important;
+  border: 1px solid var(--border-color) !important;
+  padding: 16px !important;
+  border-radius: 10px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition);
+  width: 100%;
+}
+
+.dark-theme .grammar-example-item {
+  background: rgba(0, 0, 0, 0.2) !important;
+}
+
+.grammar-example-item:hover {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-color: var(--border-color-hover) !important;
+}
+
+.grammar-example-jp {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--text-primary);
+  font-family: 'Noto Sans JP', sans-serif;
+}
+
+.grammar-example-romaji {
+  font-size: 13px;
+  color: var(--color-rose) !important;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.grammar-example-en {
+  font-size: 14px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.grammar-study-tip {
+  background: rgba(217, 119, 6, 0.04) !important;
+  border-left: 4px solid var(--color-amber) !important;
+  padding: 14px 16px !important;
+  border-radius: 8px !important;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+@media (min-width: 600px) {
+  .grammar-header-content {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+  }
+  .grammar-meaning-text {
+    margin-top: 0;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 768px) {
+  .category-tabs-container {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Hide scrollbar for Firefox */
+  }
+  .category-tabs-container::-webkit-scrollbar {
+    display: none; /* Hide scrollbar for Chrome/Safari */
+  }
+  .category-tabs-container button {
+    flex-shrink: 0;
+  }
+}
+
 @media (max-width: 1024px) {
+  .app-container {
+    flex-direction: column;
+  }
+
   .sidebar {
     transform: translateX(-280px);
   }
@@ -1446,6 +1687,157 @@ button, input, select, textarea {
 
   .wotd-reading {
     font-size: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .main-content {
+    padding: 20px 16px;
+  }
+
+  .mobile-header {
+    padding: 12px 16px;
+  }
+
+  .page-header h1 {
+    font-size: 24px;
+  }
+
+  .page-header p {
+    font-size: 14px;
+  }
+
+  .filter-options-header {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+  }
+
+  /* Quick Start Grid 2-column mobile layout */
+  .quickstart-grid {
+    grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)) !important;
+    gap: 12px !important;
+  }
+
+  .quickstart-card {
+    padding: 16px 10px !important;
+    gap: 6px !important;
+  }
+
+  .quickstart-symbol {
+    font-size: 28px !important;
+  }
+
+  .quickstart-title {
+    font-size: 13px !important;
+  }
+
+  /* Metrics Row mobile optimization */
+  .metrics-row {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .metric-box {
+    padding: 14px 8px !important;
+  }
+
+  .metric-symbol {
+    font-size: 24px !important;
+  }
+
+  .wotd-japanese {
+    font-size: 32px !important;
+  }
+
+  .wotd-jp-wrapper {
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  /* Card Lists columns on mobile */
+  .cards-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  /* Kanji grid on mobile */
+  .kanji-grid {
+    grid-template-columns: repeat(auto-fill, minmax(95px, 1fr)) !important;
+    gap: 10px !important;
+  }
+
+  .kanji-tile-card {
+    min-height: 110px !important;
+    padding: 12px 6px !important;
+  }
+
+  .kanji-tile-character {
+    font-size: 28px !important;
+  }
+
+  /* 3D Flashcard mobile sizing */
+  .flashcard-3d-perspective {
+    aspect-ratio: auto !important;
+    height: 340px !important;
+  }
+
+  .flashcard-face {
+    padding: 20px 14px !important;
+  }
+
+  .flashcard-character {
+    font-size: 42px !important;
+  }
+
+  .flashcard-meaning {
+    font-size: 16px !important;
+  }
+
+  .flashcard-reading {
+    font-size: 20px !important;
+  }
+
+  /* Evaluation buttons layout on mobile */
+  .study-controls-row {
+    flex-direction: column !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+
+  /* Quiz box spacing */
+  .quiz-box {
+    padding: 16px 8px !important;
+  }
+
+  /* Dynamic font sizing for long quiz character queries */
+  .quiz-character-display {
+    font-size: clamp(1.8rem, 8vw, 4rem) !important;
+    padding: 16px 8px !important;
+  }
+
+  /* Progress stats circular badge spacing */
+  .score-badge-circle {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .score-value {
+    font-size: 28px !important;
+  }
+
+  /* Modal responsiveness details */
+  .modal-overlay {
+    padding: 12px !important;
+  }
+
+  .modal-content-box {
+    padding: 24px 16px !important;
+  }
+
+  .modal-close-btn {
+    top: 16px !important;
+    right: 16px !important;
   }
 }
 

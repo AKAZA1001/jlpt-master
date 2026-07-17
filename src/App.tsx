@@ -194,6 +194,14 @@ export default function App() {
         setJlptLevel={setJlptLevel}
       />
 
+      {/* Sidebar Backdrop Overlay */}
+      {isMobileOpen && (
+        <div 
+          className="sidebar-overlay" 
+          onClick={() => setIsMobileOpen(false)}
+        />
+      )}
+
       {/* Mobile Top Bar */}
       <div className="mobile-header">
         <button 

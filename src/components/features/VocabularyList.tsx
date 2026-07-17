@@ -91,68 +91,57 @@ export default function VocabularyList({
       </div>
 
       {/* Filter panel card (Matches Screenshot 3) */}
-      <div className="glass-card" style={{ padding: '16px', marginBottom: '25px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div className="glass-card" style={{ padding: '20px', marginBottom: '25px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* Levels row + Show Romaji Checkbox */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '12px' }}>
-          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-            {(['All', 'N5', 'N4'] as const).map(lvl => (
-              <button
-                key={lvl}
-                onClick={() => setSelectedLevel(lvl)}
-                style={{
-                  padding: '6px 16px',
-                  borderRadius: '6px',
-                  fontSize: '13px',
-                  fontWeight: '700',
-                  cursor: 'pointer',
-                  border: selectedLevel === lvl ? 'none' : '1px solid var(--border-color)',
-                  backgroundColor: selectedLevel === lvl ? '#ef4444' : 'transparent',
-                  color: selectedLevel === lvl ? '#ffffff' : 'var(--text-muted)',
-                  transition: 'all 0.2s'
-                }}
-              >
-                {lvl}
-              </button>
-            ))}
+        <div className="filter-options-header">
+          <div className="filter-group-wrapper">
+            <span className="filter-label">Filter by Level</span>
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+              {(['All', 'N5', 'N4'] as const).map(lvl => (
+                <button
+                  key={lvl}
+                  onClick={() => setSelectedLevel(lvl)}
+                  className={`level-filter-btn ${selectedLevel === lvl ? 'active' : ''}`}
+                >
+                  {lvl}
+                </button>
+              ))}
+            </div>
           </div>
 
-          <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)' }}>
-            <input
-              type="checkbox"
-              checked={showRomaji}
-              onChange={(e) => setShowRomaji(e.target.checked)}
-              style={{
-                accentColor: '#ef4444',
-                width: '15px',
-                height: '15px',
-                cursor: 'pointer'
-              }}
-            />
-            <span>Show Romaji</span>
-          </label>
+          <div className="filter-group-wrapper" style={{ alignItems: 'flex-start' }}>
+            <span className="filter-label" style={{ visibility: 'hidden' }}>Options</span>
+            <label style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '13px', fontWeight: '600', color: 'var(--text-primary)', height: '36px' }}>
+              <input
+                type="checkbox"
+                checked={showRomaji}
+                onChange={(e) => setShowRomaji(e.target.checked)}
+                style={{
+                  accentColor: 'var(--color-primary)',
+                  width: '16px',
+                  height: '16px',
+                  cursor: 'pointer'
+                }}
+              />
+              <span>Show Romaji</span>
+            </label>
+          </div>
         </div>
 
         {/* Categories row */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '15px',
-                fontSize: '12px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                border: 'none',
-                backgroundColor: selectedCategory === cat ? '#ef4444' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedCategory === cat ? '#ffffff' : 'var(--text-light)',
-                transition: 'all 0.2s'
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="filter-group-wrapper">
+          <span className="filter-label">Filter by Category</span>
+          <div className="category-tabs-container">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`category-filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

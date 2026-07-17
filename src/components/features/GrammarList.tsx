@@ -64,51 +64,37 @@ export default function GrammarList() {
       </div>
 
       {/* Filter Panels (Matches Screenshot 2) */}
-      <div className="glass-card" style={{ padding: '16px', marginBottom: '25px', display: 'flex', flexDirection: 'column', gap: '14px' }}>
+      <div className="glass-card" style={{ padding: '20px', marginBottom: '25px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
         {/* Levels row */}
-        <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-          {(['All', 'N5', 'N4'] as const).map(lvl => (
-            <button
-              key={lvl}
-              onClick={() => setSelectedLevel(lvl)}
-              style={{
-                padding: '6px 16px',
-                borderRadius: '6px',
-                fontSize: '13px',
-                fontWeight: '700',
-                cursor: 'pointer',
-                border: selectedLevel === lvl ? 'none' : '1px solid var(--border-color)',
-                backgroundColor: selectedLevel === lvl ? '#ef4444' : 'transparent',
-                color: selectedLevel === lvl ? '#ffffff' : 'var(--text-muted)',
-                transition: 'all 0.2s'
-              }}
-            >
-              {lvl}
-            </button>
-          ))}
+        <div className="filter-group-wrapper">
+          <span className="filter-label">Filter by Level</span>
+          <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
+            {(['All', 'N5', 'N4'] as const).map(lvl => (
+              <button
+                key={lvl}
+                onClick={() => setSelectedLevel(lvl)}
+                className={`level-filter-btn ${selectedLevel === lvl ? 'active' : ''}`}
+              >
+                {lvl}
+              </button>
+            ))}
+          </div>
         </div>
 
         {/* Categories row */}
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
-          {categories.map(cat => (
-            <button
-              key={cat}
-              onClick={() => setSelectedCategory(cat)}
-              style={{
-                padding: '5px 12px',
-                borderRadius: '15px',
-                fontSize: '12px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                border: 'none',
-                backgroundColor: selectedCategory === cat ? '#ef4444' : 'rgba(255, 255, 255, 0.05)',
-                color: selectedCategory === cat ? '#ffffff' : 'var(--text-light)',
-                transition: 'all 0.2s'
-              }}
-            >
-              {cat}
-            </button>
-          ))}
+        <div className="filter-group-wrapper">
+          <span className="filter-label">Filter by Category</span>
+          <div className="category-tabs-container">
+            {categories.map(cat => (
+              <button
+                key={cat}
+                onClick={() => setSelectedCategory(cat)}
+                className={`category-filter-btn ${selectedCategory === cat ? 'active' : ''}`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -139,28 +125,21 @@ export default function GrammarList() {
                     display: 'flex', 
                     justifyContent: 'space-between', 
                     alignItems: 'center', 
-                    cursor: 'pointer' 
+                    cursor: 'pointer',
+                    gap: '15px'
                   }}
                 >
-                  <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '15px' }}>
-                    <span 
-                      style={{ 
-                        color: '#f43f5e', 
-                        fontSize: '20px', 
-                        fontWeight: '800', 
-                        backgroundColor: 'rgba(244, 63, 94, 0.08)',
-                        padding: '4px 10px',
-                        borderRadius: '6px',
-                        border: '1px solid rgba(244, 63, 94, 0.15)'
-                      }}
-                    >
-                      {item.pattern}
-                    </span>
-                    <span style={{ fontSize: '18px', fontWeight: '700', color: 'var(--text-primary)' }}>
+                  <div className="grammar-header-content">
+                    <div className="grammar-pattern-row">
+                      <span className="grammar-pattern-badge">
+                        {item.pattern}
+                      </span>
+                      <span className="grammar-meta-badge">
+                        {item.level} · {item.category}
+                      </span>
+                    </div>
+                    <span className="grammar-meaning-text">
                       {item.meaning}
-                    </span>
-                    <span style={{ fontSize: '13px', color: 'var(--text-light)', fontWeight: '600' }}>
-                      {item.category} · {item.level}
                     </span>
                   </div>
 
@@ -171,7 +150,9 @@ export default function GrammarList() {
                       color: '#ef4444', 
                       cursor: 'pointer',
                       display: 'flex',
-                      alignItems: 'center' 
+                      alignItems: 'center',
+                      padding: '4px',
+                      flexShrink: 0
                     }}
                   >
                     {isExpanded ? <ChevronUp size={20} /> : <ChevronDown size={20} />}
@@ -202,20 +183,11 @@ export default function GrammarList() {
                           return (
                             <div 
                               key={idx}
-                              style={{
-                                background: 'rgba(0, 0, 0, 0.18)',
-                                border: '1px solid var(--border-color)',
-                                padding: '16px',
-                                borderRadius: '8px',
-                                position: 'relative',
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center'
-                              }}
+                              className="grammar-example-item"
                             >
-                              <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
+                              <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                                  <span style={{ fontSize: '18px', fontWeight: '800', color: 'var(--text-primary)' }}>
+                                  <span className="grammar-example-jp">
                                     {ex.japanese}
                                   </span>
                                   <button
@@ -238,10 +210,10 @@ export default function GrammarList() {
                                     <Volume2 size={13} className={isSpeaking ? 'animate-bounce' : ''} />
                                   </button>
                                 </div>
-                                <span style={{ fontSize: '13px', color: '#f43f5e', fontWeight: '700' }}>
+                                <span className="grammar-example-romaji">
                                   {ex.romaji}
                                 </span>
-                                <span style={{ fontSize: '14px', color: 'var(--text-muted)' }}>
+                                <span className="grammar-example-en">
                                   {ex.english}
                                 </span>
                               </div>
@@ -252,17 +224,7 @@ export default function GrammarList() {
                     </div>
 
                     {/* Study Tip */}
-                    <div 
-                      style={{ 
-                        background: 'rgba(217, 119, 6, 0.06)',
-                        borderLeft: '4px solid var(--color-amber)',
-                        padding: '14px 16px',
-                        borderRadius: '8px',
-                        display: 'flex',
-                        gap: '10px',
-                        alignItems: 'flex-start'
-                      }}
-                    >
+                    <div className="grammar-study-tip">
                       <span style={{ fontSize: '16px', marginTop: '-2px' }}>💡</span>
                       <div>
                         <strong style={{ fontSize: '13px', color: 'var(--color-amber)', display: 'block', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
