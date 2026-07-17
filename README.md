@@ -1,75 +1,70 @@
-# React + TypeScript + Vite
+# Master Japanese — JLPT N5 & N4 Learning Portal
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Master Japanese is a premium, glassmorphic React + TypeScript educational portal designed to help students study JLPT N5 and N4 Japanese levels. The application is highly interactive and features pronunciation tools, tracing canvases, multiple-choice quizzes, listening practices, and study charts.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## 🚀 Key Features
 
-## React Compiler
+1. **Dashboard (🏠)**: Quick links to all 10 study widgets and core stats counters matching your visual blueprints.
+2. **Hiragana Chart (あ)**: Learn the basic 46 phonetic characters with audio pronunciation clicks.
+3. **Katakana Chart (ア)**: Learn script for foreign loan words with audio pronunciation clicks.
+4. **Vocabulary List (📖)**: Study N5 & N4 vocabulary, grouped dynamically into categories (Greetings, Numbers, Food, Family, Time, Verbs, Adjectives). Toggle the *Show Romaji* checkbox to hide/show spelling aids.
+5. **Kanji Grid (漢)**: Study 249 kanji characters with Onyomi, Kunyomi readings, meanings, and an interactive HTML5 calligraphy drawing board canvas.
+6. **Grammar Accordions (📝)**: Explanations and examples for 20 core grammar patterns (X is Y, conditional ば, permission てもいい, etc.) complete with study tips and speaker audio buttons.
+7. **Listening Practice (🎧)**: Dictation drills where you listen to spoken vocabulary and select the correct translation choice.
+8. **Flashcards (🃏)**: SRS card drills to study vocabulary or kanji with interactive 3D card flips.
+9. **Quiz Mode (✏️)**: Custom settings to configure multiple-choice tests across kana, vocabulary, kanji, or grammar.
+10. **Progress Statistics (📊)**: Monitor completion charts, weekly minutes studied, and unlock milestone badges (e.g. "Streak Master").
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 🛠️ Technology Stack
+- **Framework**: React 18, TypeScript, Vite 8
+- **Styling**: Modern Vanilla CSS variables with dark theme support
+- **Icons**: Lucide Icons
+- **Speech**: Web Speech Synthesis API (TTS)
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+---
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 📦 How to Run Locally
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+1. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+2. **Start local development server**:
+   ```bash
+   npm run dev
+   ```
+   Open [http://localhost:5173](http://localhost:5173) in your browser.
+3. **Compile build production bundle**:
+   ```bash
+   npm run build
+   ```
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+---
 
-```
+## 🐙 How to Deploy to GitHub
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+I have initialized a local Git repository and committed all your changes. To push this repository to your GitHub account, follow these simple steps:
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+1. **Create a new repository on GitHub**:
+   - Go to [github.com/new](https://github.com/new).
+   - Name your repository (e.g. `jlpt-master`).
+   - Leave it empty (do **NOT** check "Add a README", "Add .gitignore", or "Choose a license" since they are already present locally).
+   - Click **Create repository**.
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+2. **Add Remote & Push**:
+   Open a terminal in this project folder and run:
+   ```bash
+   # 1. Rename the default branch to main
+   git branch -M main
 
-```
+   # 2. Add your GitHub repository as the remote origin
+   # (Replace '<your-username>' and '<repo-name>' with your actual account details)
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+
+   # 3. Push your committed code to GitHub
+   git push -u origin main
+   ```
